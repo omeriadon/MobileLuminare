@@ -22,13 +22,13 @@ extension EnvironmentValues {
 public struct LuminarePane<V, C>: View where V: View, C: View {
     // Remove the luminareWindow environment reference
     #if os(macOS)
-    let titlebarHeight: CGFloat = 50
+        let titlebarHeight: CGFloat = 50
     #elseif os(iOS) || os(visionOS)
-    let titlebarHeight: CGFloat = 44
+        let titlebarHeight: CGFloat = 44
     #elseif os(watchOS)
-    let titlebarHeight: CGFloat = 38
+        let titlebarHeight: CGFloat = 38
     #else
-    let titlebarHeight: CGFloat = 40
+        let titlebarHeight: CGFloat = 40
     #endif
 
     let header: () -> C
@@ -57,9 +57,9 @@ public struct LuminarePane<V, C>: View where V: View, C: View {
                         .onTapGesture {
                             clickedOutsideFlag.toggle()
                         }
-                        #if os(macOS) || os(iOS) || os(visionOS)
+                    #if os(macOS) || os(iOS) || os(visionOS)
                         .ignoresSafeArea()
-                        #endif
+                    #endif
                 }
             }
             .clipped()
@@ -75,7 +75,7 @@ public struct LuminarePane<V, C>: View where V: View, C: View {
             }
             .frame(maxHeight: .infinity, alignment: .top)
             #if os(macOS) || os(iOS) || os(visionOS)
-            .edgesIgnoringSafeArea(.top)
+                .edgesIgnoringSafeArea(.top)
             #endif
         }
         .luminareBackground()
@@ -84,27 +84,26 @@ public struct LuminarePane<V, C>: View where V: View, C: View {
 
 struct TabHeaderButtonStyle: ButtonStyle {
     #if os(macOS)
-    @State var isHovering: Bool = false
+        @State var isHovering: Bool = false
     #endif
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-#if os(macOS)
+        #if os(macOS)
             .foregroundStyle(
                 isHovering ? .primary : .secondary
             )
         #else
             .foregroundStyle(
-                configuration.isPressed ? .primary : .secondary
-
-            )
+                    configuration.isPressed ? .primary : .secondary
+                )
         #endif
-            #if os(macOS)
-            .onHover { hover in
-                withAnimation(LuminareConstants.fastAnimation) {
-                    isHovering = hover
-                }
+        #if os(macOS)
+        .onHover { hover in
+            withAnimation(LuminareConstants.fastAnimation) {
+                isHovering = hover
             }
-            #endif
+        }
+        #endif
     }
 }

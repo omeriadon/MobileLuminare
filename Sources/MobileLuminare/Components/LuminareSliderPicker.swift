@@ -22,7 +22,7 @@ public struct LuminareSliderPicker<V>: View where V: Equatable {
     public init(_ title: LocalizedStringKey, _ options: [V], selection: Binding<V>, label: @escaping (V) -> LocalizedStringKey) {
         self.title = title
         self.options = options
-        self._selection = selection
+        _selection = selection
         self.label = label
     }
 
@@ -45,7 +45,7 @@ public struct LuminareSliderPicker<V>: View where V: Equatable {
                         selection = options[Int(newIndex)]
                     }
                 ),
-                in: 0...Double(options.count - 1),
+                in: 0 ... Double(options.count - 1),
                 step: 1
             )
         }

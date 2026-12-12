@@ -7,7 +7,7 @@
 
 import SwiftUI
 #if os(macOS)
-import AppKit
+    import AppKit
 #endif
 
 public struct LuminareValueAdjuster<V>: View where V: Strideable, V: BinaryFloatingPoint, V.Stride: BinaryFloatingPoint {
@@ -51,7 +51,7 @@ public struct LuminareValueAdjuster<V>: View where V: Strideable, V: BinaryFloat
 
     let decimalPlaces: Int
     #if os(macOS)
-    @State var eventMonitor: AnyObject?
+        @State var eventMonitor: AnyObject?
     #endif
 
     // TODO: MAX DIGIT SPACING FOR LABEL
@@ -68,8 +68,8 @@ public struct LuminareValueAdjuster<V>: View where V: Strideable, V: BinaryFloat
         decimalPlaces: Int = 0
     ) {
         self.title = title
-        self.infoView = info
-        self._value = value
+        infoView = info
+        _value = value
         self.sliderRange = sliderRange
         self.suffix = suffix
         self.lowerClamp = lowerClamp
@@ -78,7 +78,7 @@ public struct LuminareValueAdjuster<V>: View where V: Strideable, V: BinaryFloat
 
         self.decimalPlaces = decimalPlaces
 
-        self.formatter = NumberFormatter()
+        formatter = NumberFormatter()
         formatter.maximumFractionDigits = 5
 
         if let step {
@@ -244,47 +244,47 @@ public struct LuminareValueAdjuster<V>: View where V: Strideable, V: BinaryFloat
 
     func addEventMonitor() {
         #if os(macOS)
-        if eventMonitor != nil {
-            return
-        }
-
-        eventMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
-            let downArrow: CGKeyCode = 0x7D
-            let upArrow: CGKeyCode = 0x7E
-
-            guard event.keyCode == downArrow || event.keyCode == upArrow else {
-                return event
+            if eventMonitor != nil {
+                return
             }
 
-            if event.keyCode == upArrow {
-                value += step
-            }
+            eventMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+                let downArrow: CGKeyCode = 0x7D
+                let upArrow: CGKeyCode = 0x7E
 
-            if event.keyCode == downArrow {
-                value -= step
-            }
+                guard event.keyCode == downArrow || event.keyCode == upArrow else {
+                    return event
+                }
 
-            if lowerClamp, upperClamp {
-                value = value.clamped(to: sliderRange)
-            } else if lowerClamp {
-                value = max(sliderRange.lowerBound, value)
-            } else if upperClamp {
-                value = min(sliderRange.upperBound, value)
-            } else {
-                value = value
-            }
+                if event.keyCode == upArrow {
+                    value += step
+                }
 
-            return nil
-        } as? NSObject
+                if event.keyCode == downArrow {
+                    value -= step
+                }
+
+                if lowerClamp, upperClamp {
+                    value = value.clamped(to: sliderRange)
+                } else if lowerClamp {
+                    value = max(sliderRange.lowerBound, value)
+                } else if upperClamp {
+                    value = min(sliderRange.upperBound, value)
+                } else {
+                    value = value
+                }
+
+                return nil
+            } as? NSObject
         #endif
     }
 
     func removeEventMonitor() {
         #if os(macOS)
-        if let eventMonitor {
-            NSEvent.removeMonitor(eventMonitor)
-        }
-        eventMonitor = nil
+            if let eventMonitor {
+                NSEvent.removeMonitor(eventMonitor)
+            }
+            eventMonitor = nil
         #endif
     }
 }

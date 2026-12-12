@@ -13,7 +13,7 @@ public struct LuminareButtonStyle: ButtonStyle {
     let elementMinHeight: CGFloat = 34
     @State var isHovering: Bool = false
 
-    public init() { }
+    public init() {}
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -49,7 +49,7 @@ public struct LuminareDestructiveButtonStyle: ButtonStyle {
     let elementMinHeight: CGFloat = 34
     @State var isHovering: Bool = false
 
-    public init() { }
+    public init() {}
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -185,7 +185,6 @@ public struct LuminareBordered: ViewModifier {
                     Rectangle().foregroundStyle(.quaternary.opacity(0.7))
                 } else {
                     Rectangle().foregroundStyle(.quinary)
-                        
                 }
             }
             .clipShape(.rect(cornerRadius: cornerRadius))
@@ -207,7 +206,7 @@ public enum LuminareButtonStyles {
 }
 
 public extension View {
-    public func luminareBordered() -> some View {
-        self.modifier(LuminareBordered())
+    func luminareBordered() -> some View {
+        modifier(LuminareBordered())
     }
 }

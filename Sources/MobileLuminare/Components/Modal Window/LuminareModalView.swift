@@ -16,8 +16,8 @@ struct LuminareModalView<Content>: View where Content: View {
     @ViewBuilder var content: () -> Content
 
     init(isCompact: Bool, @ViewBuilder content: @escaping () -> Content) {
-        self.sectionSpacing = isCompact ? 8 : 16
-        self.outerPadding = isCompact ? 8 : 16
+        sectionSpacing = isCompact ? 8 : 16
+        outerPadding = isCompact ? 8 : 16
         self.content = content
     }
 
@@ -30,24 +30,12 @@ struct LuminareModalView<Content>: View where Content: View {
             .fixedSize()
             .background {
                 #if os(macOS)
-                VisualEffectView(
-                    material: .fullScreenUI,
-                    blendingMode: .behindWindow
-                )
-                .overlay {
-                    // The bottom has a smaller corner radius because a compact button will be used there
-                    UnevenRoundedRectangle(
-                        topLeadingRadius: 12 + outerPadding,
-                        bottomLeadingRadius: 8 + outerPadding,
-                        bottomTrailingRadius: 8 + outerPadding,
-                        topTrailingRadius: 12 + outerPadding
+                    VisualEffectView(
+                        material: .fullScreenUI,
+                        blendingMode: .behindWindow
                     )
-                    .strokeBorder(Color.white.opacity(0.1), lineWidth: 1)
-                }
-                #else
-                // For iOS and other platforms
-                BackgroundBlurView()
                     .overlay {
+                        // The bottom has a smaller corner radius because a compact button will be used there
                         UnevenRoundedRectangle(
                             topLeadingRadius: 12 + outerPadding,
                             bottomLeadingRadius: 8 + outerPadding,
@@ -56,6 +44,18 @@ struct LuminareModalView<Content>: View where Content: View {
                         )
                         .strokeBorder(Color.white.opacity(0.1), lineWidth: 1)
                     }
+                #else
+                    // For iOS and other platforms
+                    BackgroundBlurView()
+                        .overlay {
+                            UnevenRoundedRectangle(
+                                topLeadingRadius: 12 + outerPadding,
+                                bottomLeadingRadius: 8 + outerPadding,
+                                bottomTrailingRadius: 8 + outerPadding,
+                                topTrailingRadius: 12 + outerPadding
+                            )
+                            .strokeBorder(Color.white.opacity(0.1), lineWidth: 1)
+                        }
                 #endif
             }
             .clipShape(
@@ -77,7 +77,7 @@ struct LuminareModalView<Content>: View where Content: View {
             .buttonStyle(LuminareButtonStyle())
             .tint(tintColor())
             #if os(macOS)
-            .ignoresSafeArea()
+                .ignoresSafeArea()
             #endif
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -85,16 +85,16 @@ struct LuminareModalView<Content>: View where Content: View {
 }
 
 #if !os(macOS)
-// Cross-platform blur view for iOS and other platforms
-struct BackgroundBlurView: UIViewRepresentable {
-    func makeUIView(context: Context) -> UIVisualEffectView {
-        let blurEffect = UIBlurEffect(style: .systemMaterial)
-        let view = UIVisualEffectView(effect: blurEffect)
-        return view
+    // Cross-platform blur view for iOS and other platforms
+    struct BackgroundBlurView: UIViewRepresentable {
+        func makeUIView(context _: Context) -> UIVisualEffectView {
+            let blurEffect = UIBlurEffect(style: .systemMaterial)
+            let view = UIVisualEffectView(effect: blurEffect)
+            return view
+        }
+
+        func updateUIView(_: UIVisualEffectView, context _: Context) {
+            // No updates needed
+        }
     }
-    
-    func updateUIView(_ uiView: UIVisualEffectView, context: Context) {
-        // No updates needed
-    }
-}
 #endif

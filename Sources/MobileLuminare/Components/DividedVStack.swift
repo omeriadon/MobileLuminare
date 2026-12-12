@@ -135,10 +135,8 @@ public struct LuminareCroppedSectionItem: ViewModifier {
     }
 }
 
-
 public extension View {
-    public func luminareCroppedSectionItem(isFirstChild: Bool, isLastChild: Bool) -> some View {
-        self.modifier(LuminareCroppedSectionItem(isFirstChild: isFirstChild, isLastChild: isLastChild))
+    func luminareCroppedSectionItem(isFirstChild: Bool, isLastChild: Bool) -> some View {
+        modifier(LuminareCroppedSectionItem(isFirstChild: isFirstChild, isLastChild: isLastChild))
     }
 }
-

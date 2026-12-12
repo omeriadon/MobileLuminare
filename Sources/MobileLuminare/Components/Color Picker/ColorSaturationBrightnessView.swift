@@ -122,8 +122,8 @@ struct ColorPickerCircle: View {
     private let circleSize: CGFloat
 
     init(selectedColor: Binding<Color>, isDragging: Binding<Bool>, circleSize: CGFloat) {
-        self._selectedColor = selectedColor
-        self._isDragging = isDragging
+        _selectedColor = selectedColor
+        _isDragging = isDragging
         self.circleSize = circleSize
     }
 

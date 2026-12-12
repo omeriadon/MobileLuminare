@@ -13,13 +13,13 @@ import SwiftUI
         weak var modal: LuminareModal<Content>?
 
         override func close() {
-            NSAnimationContext.runAnimationGroup({ context in
+            NSAnimationContext.runAnimationGroup { context in
                 context.duration = 0.15
                 self.animator().alphaValue = 0
-            }, completionHandler: {
+            } completionHandler: {
                 super.close()
                 self.modal?.isPresented = false
-            })
+            }
         }
 
         override func keyDown(with event: NSEvent) {
@@ -139,7 +139,8 @@ class LuminareModal<Content>: ObservableObject where Content: View {
 }
 
 struct LuminareModalModifier<PanelContent>: ViewModifier
-where PanelContent: View {
+    where PanelContent: View
+{
     @StateObject private var modal: LuminareModal<PanelContent>
     @Binding var isPresented: Bool
 

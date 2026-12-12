@@ -22,10 +22,10 @@ public struct StringFormatStyle: Codable, Equatable, Hashable, ParseableFormatSt
 
         public func parse(_ value: String) throws -> String {
             switch self {
-                case .identity:
-                    value
-                case let .hex(strategy):
-                    try strategy.parse(value)
+            case .identity:
+                value
+            case let .hex(strategy):
+                try strategy.parse(value)
             }
         }
     }
@@ -48,19 +48,19 @@ public struct StringFormatStyle: Codable, Equatable, Hashable, ParseableFormatSt
 
         public func parse(_ value: String) throws -> String {
             switch self {
-                case .lowercased:
-                    value.lowercased()
-                        .replacing(#/[^a-f0-9]/#, with: "")
+            case .lowercased:
+                value.lowercased()
+                    .replacing(#/[^a-f0-9]/#, with: "")
 
-                case .uppercased:
-                    value.uppercased()
-                        .replacing(#/[^A-F0-9]/#, with: "")
+            case .uppercased:
+                value.uppercased()
+                    .replacing(#/[^A-F0-9]/#, with: "")
 
-                case .lowercasedWithWell:
-                    try "#" + Self.lowercased.parse(value)
+            case .lowercasedWithWell:
+                try "#" + Self.lowercased.parse(value)
 
-                case .uppercasedWithWell:
-                    try "#" + Self.uppercased.parse(value)
+            case .uppercasedWithWell:
+                try "#" + Self.uppercased.parse(value)
             }
         }
     }

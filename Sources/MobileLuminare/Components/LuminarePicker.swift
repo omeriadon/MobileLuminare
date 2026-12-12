@@ -37,15 +37,15 @@ public struct LuminarePicker<Content, V>: View where Content: View, V: Equatable
         roundBottom: Bool = true,
         @ViewBuilder content: @escaping (V) -> Content
     ) {
-        self.elements2D = elements.slice(size: columns)
-        self.rowsIndex = elements2D.count - 1
-        self.columnsIndex = columns - 1
+        elements2D = elements.slice(size: columns)
+        rowsIndex = elements2D.count - 1
+        columnsIndex = columns - 1
         self.roundTop = roundTop
         self.roundBottom = roundBottom
         self.content = content
 
-        self._selectedItem = selection
-        self._internalSelection = State(initialValue: selection.wrappedValue)
+        _selectedItem = selection
+        _internalSelection = State(initialValue: selection.wrappedValue)
     }
 
     var isCompact: Bool {
@@ -56,16 +56,16 @@ public struct LuminarePicker<Content, V>: View where Content: View, V: Equatable
         Group {
             if isCompact {
                 HStack(spacing: 2) {
-                    ForEach(0...columnsIndex, id: \.self) { j in
+                    ForEach(0 ... columnsIndex, id: \.self) { j in
                         pickerButton(i: 0, j: j)
                     }
                 }
                 .frame(minHeight: 34)
             } else {
                 VStack(spacing: 2) {
-                    ForEach(0...rowsIndex, id: \.self) { i in
+                    ForEach(0 ... rowsIndex, id: \.self) { i in
                         HStack(spacing: 2) {
-                            ForEach(0...columnsIndex, id: \.self) { j in
+                            ForEach(0 ... columnsIndex, id: \.self) { j in
                                 pickerButton(i: i, j: j)
                             }
                         }
@@ -108,7 +108,7 @@ public struct LuminarePicker<Content, V>: View where Content: View, V: Equatable
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
-                // .buttonStyle(.plain)
+            // .buttonStyle(.plain)
             // .background(Color.clear)
         } else {
             getShape(i: i, j: j)

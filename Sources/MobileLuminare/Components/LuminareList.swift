@@ -286,7 +286,6 @@ struct LuminareListItem<Content, V>: View where Content: View, V: Hashable {
             .overlay {
                 content($item)
                     .frame(maxWidth: UIScreen.main.bounds.width)
-
                     .environment(\.hoveringOverLuminareItem, isHovering)
             }
             .tag(item)

@@ -19,8 +19,8 @@ public struct LuminareColorPicker: View {
         color: Binding<Color>, colorNames: (red: LocalizedStringKey, green: LocalizedStringKey, blue: LocalizedStringKey),
         formatStrategy: StringFormatStyle.HexStrategy = .uppercasedWithWell
     ) {
-        self._currentColor = color
-        self._text = State(initialValue: color.wrappedValue.toHex())
+        _currentColor = color
+        _text = State(initialValue: color.wrappedValue.toHex())
         self.colorNames = colorNames
         self.formatStrategy = formatStrategy
     }
